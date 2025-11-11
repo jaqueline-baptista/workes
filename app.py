@@ -14,8 +14,8 @@ class Prestador(db.Model):
     nome = db.Column(db.String(120))
     telefone = db.Column(db.String(11))
 
-def create_tables():
-    db.create_all()
+def to_dict(self):
+   return {'id': self.id, 'nome': self.nome, 'telefone': self.telefone}
 
 with app.app_context():
     db.create_all() 
@@ -28,7 +28,18 @@ def index():
 
 @app.route('/cadastrar', methods=['POST','GET' ])
 def cadastrar():
-    return '<h1>Clicou em Cadastrar</h1>'
+    if request.method == 'POST':
+        nome = request.form['nome']
+        telefone = request.form('telefone')
+
+        prestador = Prestador(nome=nome, telefone=telefone)
+        db.session.add(prestador)
+        db.session.commit()
+        return render_template('new.html')
+
+
+    return render_template('new.html')
+
 
 if __name__ == '__main__':
     app.run(debug=True)
